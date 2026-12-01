@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderhollow — Last Light Survival</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="selftest"></div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/world.js"></script>
+<script src="src/entities.js"></script>
+<script src="src/crafting.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+<script src="src/shots.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const canvas = document.getElementById('game');
+    const G = CH.boot(canvas);
+    // Self-test hook: the harness and our screenshot runs read this.
+    setInterval(() => {
+      const el = document.getElementById('selftest');
+      const c = window.__cinder;
+      el.textContent = 'ticks=' + c.ticks + ' state=' + G.state + ' errors=' + c.errors.length +
+        ' day=' + G.day + ' creatures=' + G.creatures.length + ' structures=' + G.structures.length;
+      el.dataset.errors = JSON.stringify(c.errors);
+    }, 500);
+  });
+</script>
+</body>
+</html>

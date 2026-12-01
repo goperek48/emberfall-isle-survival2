@@ -1,0 +1,4 @@
+html, body { margin: 0; padding: 0; background: #0c0f14; height: 100%; overflow: hidden; }
+#wrap { display: flex; align-items: center; justify-content: center; height: 100vh; }
+#game { display: block; background: #1d4e6b; max-width: 100vw; max-height: 100vh; image-rendering: pixelated; cursor: crosshair; }
+#selftest { position: fixed; left: 0; bottom: 0; display: none; }
